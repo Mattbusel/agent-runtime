@@ -30,20 +30,9 @@ jobs:
         env:
           RUSTDOCFLAGS: "--enable-index-page -Zunstable-options --default-theme=ayu"
 
-      # Add a redirect from the root so GitHub Pages lands on the crate index.
-      - name: Add root redirect
-        run: |
-          cat > target/doc/index.html <<'EOF'
-          <!doctype html>
-          <html>
-            <head>
-              <meta http-equiv="refresh" content="0; url=llm_agent_runtime/index.html" />
-            </head>
-            <body>
-              <p><a href="llm_agent_runtime/index.html">Redirecting…</a></p>
-            </body>
-          </html>
-          EOF
+      # The project landing page (index.html, og.png in the repo root) is the site root; rustdoc lives under llm_agent_runtime/.
+      - name: Add landing page
+        run: cp index.html og.png target/doc/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
