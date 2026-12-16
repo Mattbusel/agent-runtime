@@ -9,6 +9,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+- Docs: new project site at https://mattbusel.github.io/agent-runtime/ ("Agents that run like infrastructure."), with install box, linked proof numbers and structured data; new social preview card.
 ---
 
 ## [1.76.0] - 2026-10-04
